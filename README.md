@@ -24,13 +24,18 @@ O jogador informa seu nome, responde às perguntas e, ao final, recebe sua pontu
 
 Resposta correta: C) Júpiter.
 
+
 ## Recursos utilizados
-- Linguagem Dart.
+- Linguagem de programação Dart.
 - Entrada de dados com `stdin.readLineSync()`.
 - Lista para armazenar perguntas e respostas.
 - Estrutura de repetição `for`.
 - Estruturas condicionais `if/else`.
-- Validação das respostas.
+- Criação e utilização de funções.
+- Validação do nome do jogador.
+- Validação das respostas, aceitando letras maiúsculas e minúsculas.
+- Contagem de pontos e apresentação do resultado final.
+
 
 ## Uso de inteligência artificial
 A inteligência artificial foi utilizada como apoio para compreender a estrutura do código, organizar as perguntas e identificar possíveis erros.
