@@ -1,10 +1,8 @@
 
 import 'dart:io';
 
-void main() {
-  print('===== QUIZ DE CONHECIMENTOS GERAIS =====');
-
-  // Solicita o nome do jogador
+// Função para solicitar o nome do jogador
+String solicitarNome() {
   stdout.write('Digite seu nome: ');
   String nome = stdin.readLineSync() ?? '';
 
@@ -14,7 +12,54 @@ void main() {
     nome = stdin.readLineSync() ?? '';
   }
 
-  print('\nOlá, $nome! Vamos começar!\n');
+  return nome.trim();
+}
+
+// Função para exibir uma pergunta e suas alternativas
+void exibirPergunta(Map<String, dynamic> pergunta, int numero) {
+  print('\nPergunta $numero: ${pergunta['pergunta']}');
+
+  for (String opcao in pergunta['opcoes']) {
+    print(opcao);
+  }
+}
+
+// Função para solicitar e validar a resposta
+String solicitarResposta() {
+  stdout.write('Sua resposta (A, B, C ou D): ');
+  String resposta = stdin.readLineSync()?.trim().toUpperCase() ?? '';
+
+  while (!['A', 'B', 'C', 'D'].contains(resposta)) {
+    print('Resposta inválida! Digite A, B, C ou D.');
+    stdout.write('Sua resposta: ');
+    resposta = stdin.readLineSync()?.trim().toUpperCase() ?? '';
+  }
+
+  return resposta;
+}
+
+// Função para verificar se a resposta está correta
+bool verificarResposta(String resposta, String correta) {
+  return resposta == correta;
+}
+
+// Função para mostrar o resultado final
+void exibirResultado(String nome, int acertos, int total) {
+  print('\n===== RESULTADO FINAL =====');
+  print('Jogador: $nome');
+  print('Você acertou $acertos de $total perguntas.');
+
+  if (acertos == total) {
+    print('Excelente! Você acertou todas!');
+  } else if (acertos >= (total * 0.6).ceil()) {
+    print('Muito bem! Você teve um bom desempenho!');
+  } else {
+    print('Continue estudando e tente novamente!');
+  }
+}
+
+void main() {
+  print('===== QUIZ DE CONHECIMENTOS GERAIS =====');
 
   // Lista de perguntas e respostas
   List<Map<String, dynamic>> perguntas = [
@@ -45,43 +90,31 @@ void main() {
     },
   ];
 
+  String nome = solicitarNome();
+  print('\nOlá, $nome! Vamos começar!\n');
+
   int acertos = 0;
 
-  // Percorre todas as perguntas
+  // Percorre a lista de perguntas
   for (int i = 0; i < perguntas.length; i++) {
-    print('\nPergunta ${i + 1}: ${perguntas[i]['pergunta']}');
+    exibirPergunta(perguntas[i], i + 1);
 
-    for (String opcao in perguntas[i]['opcoes']) {
-      print(opcao);
-    }
+    String resposta = solicitarResposta();
+    String correta = perguntas[i]['resposta'];
 
-    stdout.write('Sua resposta (A, B, C ou D): ');
-    String resposta = stdin.readLineSync()?.trim().toUpperCase() ?? '';
-
-    while (!['A', 'B', 'C', 'D'].contains(resposta)) {
-      print('Resposta inválida! Digite A, B, C ou D.');
-      stdout.write('Sua resposta: ');
-      resposta = stdin.readLineSync()?.trim().toUpperCase() ?? '';
-    }
-
-    if (resposta == perguntas[i]['resposta']) {
+    if (verificarResposta(resposta, correta)) {
       print('Parabéns! Você acertou!');
       acertos++;
     } else {
-      print('Você errou! A resposta correta era ${perguntas[i]['resposta']}.');
+      List<String> opcoes = List<String>.from(perguntas[i]['opcoes']);
+
+      String alternativaCorreta = opcoes.firstWhere(
+        (opcao) => opcao.startsWith('$correta)'),
+      );
+
+      print('Você errou! A resposta correta era $alternativaCorreta.');
     }
   }
 
-  // Resultado final
-  print('\n===== RESULTADO FINAL =====');
-  print('Jogador: $nome');
-  print('Você acertou $acertos de ${perguntas.length} perguntas.');
-
-  if (acertos == 5) {
-    print('Excelente! Você acertou todas!');
-  } else if (acertos >= 3) {
-    print('Muito bem! Você teve um bom desempenho!');
-  } else {
-    print('Continue estudando e tente novamente!');
-  }
+  exibirResultado(nome, acertos, perguntas.length);
 }
